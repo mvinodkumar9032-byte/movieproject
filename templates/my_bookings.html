@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}My Bookings · Movie Magic{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">My Bookings</h1>
+        <p class="section-subtitle">Manage your upcoming e-tickets, download QR passes, or cancel seats.</p>
+      </div>
+      <a href="{{ url_for('index_page') }}" class="btn btn-primary btn-sm">Book Another Movie</a>
+    </div>
+
+    {% if bookings %}
+      <div style="display:grid;gap:1rem;">
+        {% for b in bookings %}
+        <div class="panel-card" style="margin-bottom:0;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+          <div style="display:flex;gap:1rem;align-items:center;">
+            {% if b.poster_url %}
+              <img src="{{ b.poster_url }}" alt="{{ b.movie_title }}" style="width:62px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--border);" />
+            {% endif %}
+            <div>
+              <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+                <h3 style="margin:0;font-family:var(--font-display);">{{ b.movie_title }}</h3>
+                <span class="pill {{ 'pill-green' if b.status == 'confirmed' else 'pill-red' }}">{{ b.status|upper }}</span>
+              </div>
+              <div class="movie-meta">{{ b.theatre_name }}, {{ b.city }} · {{ b.screen_name }} ({{ b.format }})</div>
+              <div class="movie-meta">{{ b.show_date }} at {{ b.show_time }} · Seats: <strong style="color:var(--gold-light);">{{ b.seats|join(', ') }}</strong></div>
+              <div class="movie-meta">Ref: <strong>{{ b.booking_code }}</strong> · Total: ₹{{ '%.2f'|format(b.total_amount) }}</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <a href="{{ url_for('ticket_page', booking_id=b.booking_id) }}" class="btn btn-secondary btn-sm">View E-Ticket</a>
+            {% if b.status == 'confirmed' %}
+              <button type="button" class="btn btn-danger btn-sm" data-cancel-booking="{{ b.booking_id }}">Cancel</button>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3 style="margin-top:0;font-family:var(--font-display);">No bookings yet</h3>
+        <p>Find a blockbuster screening today and experience smart seat selection.</p>
+        <a href="{{ url_for('index_page') }}" class="btn btn-primary">Explore Now Showing</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
