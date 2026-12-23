@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Monsoon Letters cinematic poster art">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07131b"/>
+      <stop offset="38%" stop-color="#0e2a38"/>
+      <stop offset="70%" stop-color="#19444c"/>
+      <stop offset="100%" stop-color="#080d14"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd97d" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#f5a623" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f5a623" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="winGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ffe29a" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#e59835" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e59835" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="platform" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#101f27"/>
+      <stop offset="100%" stop-color="#06090f"/>
+    </linearGradient>
+    <linearGradient id="trainBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#090f16"/>
+      <stop offset="100%" stop-color="#131f2a"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.25"/>
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#04070c" stop-opacity="0.88"/>
+    </linearGradient>
+    <filter id="blurSoft"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+
+  <!-- Twilight Monsoon Sky -->
+  <rect width="600" height="900" fill="url(#sky)"/>
+
+  <!-- Atmospheric mist clouds -->
+  <ellipse cx="140" cy="220" rx="210" ry="85" fill="#1d4d58" opacity="0.28" filter="url(#blurSoft)"/>
+  <ellipse cx="470" cy="180" rx="190" ry="70" fill="#235762" opacity="0.22" filter="url(#blurSoft)"/>
+
+  <!-- Vintage station canopy -->
+  <path d="M0 165 L600 250 L600 290 L0 210 Z" fill="#09131a"/>
+  <path d="M0 205 L600 286" stroke="#c8923b" stroke-width="2" opacity="0.5"/>
+  <!-- Iron pillars -->
+  <rect x="78" y="215" width="12" height="390" fill="#071016"/>
+  <rect x="330" y="250" width="10" height="350" fill="#071016"/>
+  <rect x="520" y="275" width="8" height="320" fill="#071016"/>
+
+  <!-- Station brass lamps -->
+  <circle cx="155" cy="300" r="105" fill="url(#lampGlow)"/>
+  <circle cx="155" cy="300" r="10" fill="#ffe7a6"/>
+  <path d="M155 225 L155 290" stroke="#182730" stroke-width="3"/>
+
+  <circle cx="430" cy="338" r="88" fill="url(#lampGlow)"/>
+  <circle cx="430" cy="338" r="8" fill="#ffe7a6"/>
+  <path d="M430 264 L430 330" stroke="#182730" stroke-width="2.5"/>
+
+  <!-- Vintage train carriage on the left receding toward vanishing point -->
+  <polygon points="-10,335 280,435 280,585 -10,635" fill="url(#trainBody)"/>
+  <line x1="-10" y1="335" x2="280" y2="435" stroke="#c8923b" stroke-width="2.5" opacity="0.55"/>
+  <!-- Glowing brass carriage windows -->
+  <polygon points="18,395 95,418 95,500 18,492" fill="#f7c463" opacity="0.9"/>
+  <ellipse cx="56" cy="452" rx="75" ry="60" fill="url(#winGlow)"/>
+  <polygon points="122,425 182,442 182,506 122,502" fill="#f5ba52" opacity="0.86"/>
+  <ellipse cx="152" cy="466" rx="58" ry="48" fill="url(#winGlow)"/>
+  <polygon points="205,448 250,460 250,512 205,508" fill="#e9a941" opacity="0.78"/>
+  <!-- Window frames -->
+  <line x1="56" y1="406" x2="56" y2="496" stroke="#101820" stroke-width="3"/>
+  <line x1="152" y1="433" x2="152" y2="504" stroke="#101820" stroke-width="2.5"/>
+
+  <!-- Wet cobblestone platform -->
+  <polygon points="0,595 600,560 600,900 0,900" fill="url(#platform)"/>
+  <!-- Golden rain reflections on platform -->
+  <ellipse cx="155" cy="680" rx="85" ry="18" fill="#f5b44c" opacity="0.22" filter="url(#blurSoft)"/>
+  <ellipse cx="155" cy="735" rx="115" ry="22" fill="#f5b44c" opacity="0.14" filter="url(#blurSoft)"/>
+  <ellipse cx="430" cy="655" rx="68" ry="14" fill="#f5b44c" opacity="0.2" filter="url(#blurSoft)"/>
+  <ellipse cx="62" cy="655" rx="70" ry="15" fill="#f5ba52" opacity="0.24" filter="url(#blurSoft)"/>
+  <ellipse cx="148" cy="628" rx="45" ry="10" fill="#f5ba52" opacity="0.22" filter="url(#blurSoft)"/>
+  <!-- Perspective tile lines -->
+  <g stroke="#294854" stroke-width="1" opacity="0.25">
+    <line x1="0" y1="640" x2="600" y2="615"/>
+    <line x1="0" y1="705" x2="600" y2="675"/>
+    <line x1="0" y1="790" x2="600" y2="755"/>
+    <line x1="280" y1="585" x2="90" y2="900"/>
+    <line x1="360" y1="580" x2="310" y2="900"/>
+    <line x1="450" y1="575" x2="540" y2="900"/>
+  </g>
+
+  <!-- Floating golden envelope motif subtlety -->
+  <g transform="translate(415,470) rotate(-14)" opacity="0.35">
+    <rect x="-24" y="-15" width="48" height="30" rx="3" fill="none" stroke="#ffd97d" stroke-width="1.8"/>
+    <path d="M-24 -15 L0 4 L24 -15" fill="none" stroke="#ffd97d" stroke-width="1.8"/>
+  </g>
+
+  <!-- Two romantic silhouettes under an umbrella -->
+  <g fill="#05080d">
+    <!-- Left figure -->
+    <circle cx="315" cy="518" r="16"/>
+    <path d="M294 542 Q315 535 336 544 L344 638 L328 638 L325 710 L312 710 L310 638 L296 638 L294 710 L282 710 L284 615 Z"/>
+    <!-- Right figure -->
+    <circle cx="366" cy="530" r="15"/>
+    <path d="M348 552 Q366 545 385 554 L394 652 L380 706 L369 706 L366 655 L358 706 L346 706 L343 632 Z"/>
+    <!-- Umbrella canopy & handle -->
+    <path d="M252 490 Q342 418 432 490 Q385 480 342 486 Q298 480 252 490 Z"/>
+    <path d="M342 435 L342 560" stroke="#05080d" stroke-width="4"/>
+    <path d="M252 490 Q342 422 432 490" fill="none" stroke="#f5b942" stroke-width="2" opacity="0.55"/>
+  </g>
+  <!-- Soft amber rim highlight on couple -->
+  <path d="M296 540 Q315 534 332 542" fill="none" stroke="#ffd578" stroke-width="1.4" opacity="0.45"/>
+
+  <!-- Subtle falling monsoon rain streaks -->
+  <g stroke="#a9d4e0" stroke-linecap="round" opacity="0.22">
+    <line x1="65" y1="40" x2="48" y2="115" stroke-width="1.2"/>
+    <line x1="140" y1="120" x2="122" y2="205" stroke-width="1"/>
+    <line x1="220" y1="30" x2="202" y2="120" stroke-width="1.4"/>
+    <line x1="310" y1="90" x2="292" y2="180" stroke-width="1"/>
+    <line x1="405" y1="20" x2="388" y2="105" stroke-width="1.3"/>
+    <line x1="510" y1="80" x2="492" y2="175" stroke-width="1.1"/>
+    <line x1="560" y1="240" x2="540" y2="340" stroke-width="1.2"/>
+    <line x1="190" y1="310" x2="172" y2="410" stroke-width="1.1"/>
+    <line x1="470" y1="360" x2="450" y2="470" stroke-width="1"/>
+    <line x1="265" y1="220" x2="245" y2="320" stroke-width="1.2"/>
+    <line x1="95" y1="540" x2="75" y2="635" stroke-width="1.1"/>
+    <line x1="515" y1="520" x2="495" y2="620" stroke-width="1.2"/>
+    <line x1="245" y1="680" x2="225" y2="770" stroke-width="1"/>
+    <line x1="435" y1="710" x2="418" y2="795" stroke-width="1.1"/>
+  </g>
+
+  <!-- Subtle bottom vignette for crisp title overlay -->
+  <rect width="600" height="900" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Movie Magic — Smart Movie Ticket Booking{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="{{ url_for('index_page') }}" class="brand" aria-label="Movie Magic Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <path d="M7 5v14M17 5v14M2 12h20"></path>
+          </svg>
+        </span>
+        <span>Movie<span class="accent">Magic</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="{{ url_for('index_page') }}" class="nav-link {% if request.endpoint == 'index_page' %}active{% endif %}">Movies</a>
+        <a href="{{ url_for('theatres_page') }}" class="nav-link {% if request.endpoint == 'theatres_page' %}active{% endif %}">Theatres</a>
+        {% if current_user %}
+          <a href="{{ url_for('my_bookings_page') }}" class="nav-link {% if request.endpoint == 'my_bookings_page' %}active{% endif %}">My Bookings</a>
+          {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('admin_page') }}" class="nav-link {% if request.endpoint == 'admin_page' %}active{% endif %}">Admin Console</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+
+      <div class="nav-actions">
+        <span class="mode-pill {{ 'local' if app_mode == 'local' else 'aws' }}" title="Storage Backend Mode">
+          <span class="dot"></span>
+          {{ 'Local Demo' if app_mode == 'local' else 'AWS Live' }}
+        </span>
+        {% if current_user %}
+          <div class="user-menu">
+            <span class="user-avatar" title="{{ current_user.name }}">{{ current_user.name[0]|upper }}</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-logout">Sign Out</button>
+          </div>
+        {% else %}
+          <a href="{{ url_for('login_page') }}" class="btn btn-secondary btn-sm">Sign In</a>
+          <a href="{{ url_for('register_page') }}" class="btn btn-primary btn-sm">Join Free</a>
+        {% endif %}
+        <button type="button" class="mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--text);font-family:var(--font-display);">Movie Magic</strong> · Smart Movie Ticket Booking System
+        <div style="margin-top:0.2rem;">Built with Python, Flask, Amazon DynamoDB, Amazon SNS &amp; AWS IAM Instance Profiles.</div>
+      </div>
+      <div style="display:flex;gap:1.25rem;flex-wrap:wrap;">
+        <a href="{{ url_for('index_page') }}">Now Showing</a>
+        <a href="{{ url_for('theatres_page') }}">Theatres</a>
+        <a href="{{ url_for('login_page') }}">Sign In</a>
+        <a href="/api/health" target="_blank" rel="noopener">API Health</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-stack" class="toast-stack"></div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

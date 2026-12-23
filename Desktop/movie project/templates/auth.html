@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create Account' if mode == 'register' else 'Sign In' }} · Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap">
+  <div class="auth-card">
+    <h1 style="font-family:var(--font-display);margin:0 0 0.3rem;font-size:1.85rem;">
+      {{ 'Join Movie Magic' if mode == 'register' else 'Welcome Back' }}
+    </h1>
+    <p class="movie-meta" style="margin:0 0 1.4rem;">
+      {{ 'Create a free account to manage bookings and receive instant alerts.' if mode == 'register' else 'Sign in to view your e-tickets or manage the cinema console.' }}
+    </p>
+
+    <form id="auth-form">
+      {% if mode == 'register' %}
+      <div class="form-group">
+        <label class="form-label" for="auth-name">Full Name</label>
+        <input id="auth-name" name="name" class="input" required placeholder="Alex Rivera" />
+      </div>
+      {% endif %}
+      <div class="form-group">
+        <label class="form-label" for="auth-email">Email Address</label>
+        <input id="auth-email" name="email" type="email" class="input" required placeholder="you@moviemagic.local" />
+      </div>
+      {% if mode == 'register' %}
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="auth-phone">Mobile Number</label>
+          <input id="auth-phone" name="phone" class="input" placeholder="+91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="auth-city">City</label>
+          <select id="auth-city" name="city" class="select">
+            {% for c in available_cities %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      {% endif %}
+      <div class="form-group">
+        <label class="form-label" for="auth-pass">Password</label>
+        <input id="auth-pass" name="password" type="password" class="input" required minlength="6" placeholder="••••••••" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.35rem;">
+        {{ 'Create Account' if mode == 'register' else 'Sign In' }}
+      </button>
+    </form>
+
+    <p style="text-align:center;font-size:0.88rem;color:var(--text-muted);margin:1.2rem 0 0;">
+      {% if mode == 'register' %}
+        Already have an account? <a href="{{ url_for('login_page') }}" style="color:var(--gold-light);font-weight:600;">Sign in</a>
+      {% else %}
+        New to Movie Magic? <a href="{{ url_for('register_page') }}" style="color:var(--gold-light);font-weight:600;">Create free account</a>
+      {% endif %}
+    </p>
+
+    {% if mode == 'login' %}
+    <div class="demo-creds">
+      <strong style="color:var(--text);">Local Demo Accounts:</strong><br />
+      Customer: <code>alex@moviemagic.local</code> / <code>User@123</code><br />
+      Admin Console: <code>admin@moviemagic.local</code> / <code>Admin@123</code>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  MovieMagic.initAuthForm({{ mode|tojson }}, {{ next_url|tojson }});
+</script>
+{% endblock %}

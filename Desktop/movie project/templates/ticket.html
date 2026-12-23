@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}E-Ticket {{ booking.booking_code }} · Movie Magic{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container ticket-wrap">
+    <div style="text-align:center;margin-bottom:1.5rem;" class="no-print">
+      {% if booking.status == 'confirmed' %}
+        <span class="pill pill-green" style="margin-bottom:0.65rem;">✓ Booking Confirmed · SNS Notification Dispatched</span>
+        <h1 class="section-title">Your Digital E-Ticket is Ready!</h1>
+      {% else %}
+        <span class="pill pill-red" style="margin-bottom:0.65rem;">✕ Booking Cancelled · Seats Released</span>
+        <h1 class="section-title">Cancelled Ticket Record</h1>
+      {% endif %}
+      <p class="section-subtitle">Show the QR code below at the theatre express kiosk.</p>
+    </div>
+
+    <div class="ticket-card">
+      <div class="ticket-main">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <div class="ticket-label">Movie Magic E-Ticket</div>
+            <h2 style="font-family:var(--font-display);font-size:1.85rem;margin:0.15rem 0;">{{ booking.movie_title }}</h2>
+            <span class="pill pill-gold">{{ booking.format }}</span>
+          </div>
+          <span class="pill {{ 'pill-green' if booking.status == 'confirmed' else 'pill-red' }}">{{ booking.status|upper }}</span>
+        </div>
+
+        <div class="ticket-meta-grid">
+          <div>
+            <div class="ticket-label">Theatre &amp; Screen</div>
+            <div class="ticket-val">{{ booking.theatre_name }}</div>
+            <div class="movie-meta">{{ booking.city }} · {{ booking.screen_name }}</div>
+          </div>
+          <div>
+            <div class="ticket-label">Date &amp; Time</div>
+            <div class="ticket-val">{{ booking.show_date }}</div>
+            <div class="movie-meta">{{ booking.show_time }}</div>
+          </div>
+          <div>
+            <div class="ticket-label">Seats</div>
+            <div class="ticket-val" style="color:var(--gold-light);">{{ booking.seats|join(', ') }}</div>
+            <div class="movie-meta">{{ booking.seats|length }} ticket{{ 's' if booking.seats|length != 1 else '' }}</div>
+          </div>
+          <div>
+            <div class="ticket-label">Total Paid</div>
+            <div class="ticket-val">₹{{ '%.2f'|format(booking.total_amount) }}</div>
+            <div class="movie-meta">{{ booking.payment_method }}{% if booking.promo_code %} · {{ booking.promo_code }}{% endif %}</div>
+          </div>
+        </div>
+
+        <div style="border-top:1px dashed var(--border);padding-top:0.85rem;font-size:0.82rem;color:var(--text-muted);">
+          <div><strong style="color:var(--text);">Guest:</strong> {{ booking.customer_name }} ({{ booking.customer_email }})</div>
+          <div><strong style="color:var(--text);">SNS Message ID:</strong> {{ booking.sns_message_id or 'Recorded' }} ({{ booking.sns_delivery_mode or ('aws_sns' if app_mode == 'aws' else 'local_simulated') }})</div>
+        </div>
+      </div>
+
+      <div class="ticket-stub">
+        <div style="margin-bottom:0.8rem;">{{ qr_svg|safe }}</div>
+        <div class="ticket-label">Booking Reference</div>
+        <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:800;letter-spacing:0.08em;color:var(--gold-light);margin-top:0.15rem;">
+          {{ booking.booking_code }}
+        </div>
+        <div class="movie-meta" style="font-size:0.75rem;margin-top:0.45rem;">Scan at gate 30 mins prior</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:0.85rem;margin-top:1.75rem;flex-wrap:wrap;" class="no-print">
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF Ticket</button>
+      <a href="{{ url_for('index_page') }}" class="btn btn-secondary">Browse More Movies</a>
+      {% if booking.status == 'confirmed' %}
+        <button type="button" class="btn btn-danger" data-cancel-booking="{{ booking.booking_id }}">Cancel Booking</button>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · {{ title }} · Movie Magic{% endblock %}
+
+{% block content %}
+<div class="container auth-wrap" style="text-align:center;">
+  <div>
+    <div style="font-family:var(--font-display);font-size:5rem;font-weight:800;color:var(--gold);line-height:1;">{{ code }}</div>
+    <h1 style="font-family:var(--font-display);margin:0.5rem 0;">{{ title }}</h1>
+    <p class="movie-meta" style="margin:0 0 1.5rem;">{{ message }}</p>
+    <a href="{{ url_for('index_page') }}" class="btn btn-primary">Back to Home</a>
+  </div>
+</div>
+{% endblock %}

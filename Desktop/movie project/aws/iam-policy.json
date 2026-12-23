@@ -1,0 +1,37 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "MovieMagicDynamoDBLeastPrivilege",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:BatchWriteItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/moviemagic-movies",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/moviemagic-theatres",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/moviemagic-shows",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/moviemagic-bookings",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/moviemagic-users",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/moviemagic-reviews",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/moviemagic-notifications"
+      ]
+    },
+    {
+      "Sid": "MovieMagicSNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish",
+        "sns:GetTopicAttributes"
+      ],
+      "Resource": "arn:aws:sns:ap-south-1:ACCOUNT_ID:moviemagic-notifications"
+    }
+  ]
+}

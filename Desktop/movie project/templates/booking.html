@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Select Seats · {{ movie.title if movie else 'Show' }} · Movie Magic{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:2rem;">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:1.25rem;">
+      <div>
+        <a href="{{ url_for('movie_detail_page', movie_id=show.movie_id) }}" class="movie-meta">← Back to showtimes</a>
+        <h1 class="section-title" style="margin-top:0.25rem;">{{ movie.title if movie else show.movie_id }}</h1>
+        <p class="section-subtitle">
+          {{ theatre.name if theatre else show.theatre_id }}, {{ show.city }} · {{ show.screen_name }} ·
+          {{ show.show_date }} at {{ show.show_time }} · <span class="pill pill-gold">{{ show.format }}</span>
+        </p>
+      </div>
+      <span class="pill {{ 'pill-green' if show.availability_label == 'Available' else 'pill-gold' }}">
+        {{ show.available_count }} of {{ show.total_seats }} seats open
+      </span>
+    </div>
+
+    <div class="booking-layout">
+      <!-- Interactive Seat Stage -->
+      <div class="seat-stage-card">
+        <div class="smart-picker-bar">
+          <strong style="color:var(--gold-light);font-size:0.9rem;">✦ Smart Seat Finder:</strong>
+          <select id="smart-count" class="select" style="width:auto;">
+            {% for n in range(1, 7) %}
+              <option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }} Seat{{ 's' if n > 1 else '' }}</option>
+            {% endfor %}
+          </select>
+          <select id="smart-pref" class="select" style="width:auto;">
+            <option value="center">Best Center View</option>
+            <option value="vip">VIP Recliner Comfort</option>
+            <option value="value">Best Value</option>
+          </select>
+          <button type="button" id="btn-smart-pick" class="btn btn-primary btn-sm">Auto-Pick Best Seats</button>
+        </div>
+
+        <div class="cinema-screen-wrap">
+          <div class="cinema-screen"></div>
+          <div class="movie-meta" style="letter-spacing:0.16em;text-transform:uppercase;font-size:0.74rem;">All Eyes This Way · Curved Laser Screen</div>
+        </div>
+
+        <div class="seat-map-scroll">
+          <div id="seat-map-root">
+            <div class="empty-state">Loading auditorium layout…</div>
+          </div>
+        </div>
+
+        <div class="seat-legend">
+          <span class="legend-item"><span class="legend-box"></span> Available</span>
+          <span class="legend-item"><span class="legend-box vip"></span> VIP Recliner</span>
+          <span class="legend-item"><span class="legend-box selected"></span> Selected</span>
+          <span class="legend-item"><span class="legend-box rec"></span> Smart Pick</span>
+          <span class="legend-item"><span class="legend-box booked"></span> Booked</span>
+        </div>
+      </div>
+
+      <!-- Checkout Panel -->
+      <div class="checkout-card">
+        <h2 style="margin:0 0 1rem;font-family:var(--font-display);font-size:1.35rem;">Booking Summary</h2>
+
+        <div class="summary-line">
+          <span>Selected Seats</span>
+          <strong id="summary-seats" style="color:var(--gold-light);text-align:right;">None selected</strong>
+        </div>
+        <div class="summary-line">
+          <span>Ticket Subtotal</span>
+          <span id="summary-subtotal">₹0</span>
+        </div>
+        <div class="summary-line hidden" id="summary-discount-row">
+          <span style="color:#6ee7a0;">Promo Discount</span>
+          <span id="summary-discount" style="color:#6ee7a0;">-₹0</span>
+        </div>
+        <div class="summary-line">
+          <span>Convenience Fee (₹28/tix)</span>
+          <span id="summary-fee">₹0</span>
+        </div>
+        <div class="summary-line">
+          <span>GST (18% on fee)</span>
+          <span id="summary-tax">₹0</span>
+        </div>
+        <div class="summary-line total">
+          <span>Total Payable</span>
+          <span id="summary-total">₹0</span>
+        </div>
+
+        <div style="margin:1.1rem 0 1.25rem;">
+          <label class="form-label" for="promo-input">Promo Code (MAGIC10 · FIRST50 · WEEKEND20)</label>
+          <div style="display:flex;gap:0.5rem;">
+            <input id="promo-input" class="input" placeholder="Enter code" style="text-transform:uppercase;" />
+            <button type="button" id="btn-apply-promo" class="btn btn-secondary btn-sm">Apply</button>
+          </div>
+          <div id="promo-msg" style="font-size:0.78rem;margin-top:0.35rem;"></div>
+        </div>
+
+        <form id="checkout-form">
+          <div class="form-group">
+            <label class="form-label" for="cust-name">Full Name</label>
+            <input id="cust-name" name="customer_name" class="input" required value="{{ current_user.name if current_user else '' }}" placeholder="e.g. Alex Rivera" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-email">Email for E-Ticket &amp; SNS Alert</label>
+            <input id="cust-email" name="customer_email" type="email" class="input" required value="{{ current_user.email if current_user else '' }}" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cust-phone">Mobile Number (optional)</label>
+            <input id="cust-phone" name="customer_phone" class="input" value="{{ current_user.phone if current_user else '' }}" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Payment Method (Simulated Checkout)</label>
+            <div class="pay-methods">
+              <button type="button" class="pay-option active" data-method="UPI">UPI</button>
+              <button type="button" class="pay-option" data-method="Card">Card</button>
+              <button type="button" class="pay-option" data-method="Wallet">Wallet</button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-confirm-booking" class="btn btn-primary btn-lg" style="width:100%;margin-top:0.4rem;" disabled>
+            Select Seats to Continue
+          </button>
+          <p class="movie-meta" style="font-size:0.75rem;text-align:center;margin:0.75rem 0 0;">
+            Zero real payment is charged. Triggers {{ 'Amazon SNS' if app_mode == 'aws' else 'simulated local SNS' }} confirmation upon booking.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  MovieMagic.initBookingPage({{ show.show_id|tojson }});
+</script>
+{% endblock %}
